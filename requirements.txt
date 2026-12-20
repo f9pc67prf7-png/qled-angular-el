@@ -1,0 +1,5 @@
+numpy
+matplotlib
+ruamel.yaml  # only for *.yaml stack files (PyYAML also works; JSON needs neither)
+openpyxl     # option 3: the Excel workbook
+anthropic    # option 3: the prompt app (port 8001)

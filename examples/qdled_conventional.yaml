@@ -1,0 +1,40 @@
+# Conventional bottom-emitting QD-LED:  Al / ZnO / QD / TFB / PEDOT:PSS / ITO / glass / air
+#
+# ##########################################################################
+# #  EVERY n AND k VALUE BELOW IS A PLACEHOLDER: REPLACE WITH MEASURED     #
+# #  VALUES (ellipsometry of your own films at your emission wavelength).  #
+# ##########################################################################
+# They are rough textbook-range guesses so that the file runs. They were not
+# taken from a specific source and not adjusted to match any published result.
+#
+# Complex index = n + i*k, with k >= 0 for absorption. Layers run from the Al
+# side to the air side. Thicknesses in nm.
+
+wavelength_nm: 630
+
+outer_top: {name: Al, n: 1.37, k: 7.62}           # REPLACE WITH MEASURED VALUES
+  # finite Al instead of semi-infinite:
+  # outer_top: {name: Al, n: 1.37, k: 7.62, d_nm: 100, beyond: {name: air, n: 1.0, k: 0}}
+
+layers:
+  - {name: ZnO,         d_nm: 40,  n: 1.90, k: 0}                  # REPLACE WITH MEASURED VALUES
+  - {name: QD,          d_nm: 20,  n: 1.90, k: 0, emitter: true}   # REPLACE WITH MEASURED VALUES
+  - {name: TFB,         d_nm: 30,  n: 1.70, k: 0}                  # REPLACE WITH MEASURED VALUES
+  - {name: "PEDOT:PSS", d_nm: 40,  n: 1.50, k: 0.02}               # REPLACE WITH MEASURED VALUES
+  - {name: ITO,         d_nm: 100, n: 1.85, k: 0.01}               # REPLACE WITH MEASURED VALUES
+
+substrate:    {name: glass, n: 1.52, k: 0}        # thick, incoherent; REPLACE WITH MEASURED VALUES
+outer_bottom: {name: air,   n: 1.00, k: 0}        # REPLACE WITH MEASURED VALUES
+
+emitter_position: 0.5     # fraction of the QD thickness, from its Al-side interface
+f_h: 0.6667               # horizontal-dipole fraction; 2/3 = isotropic
+
+# thickness sweep (can be overridden with --sweep-x / --sweep-y)
+sweep:
+  x: {layer: ZnO, min: 10, max: 100, step: 2}     # ETL
+  y: {layer: TFB, min: 10, max: 100, step: 2}     # HTL
+
+# Optional markers on the f_h plot only; they never enter any calculation.
+reference:
+  - {f_h: 0.6667, eta_out: 0.30, label: "thesis Fig. 1.14d"}
+  - {f_h: 1.0,    eta_out: 0.46, label: "thesis Fig. 1.14d"}

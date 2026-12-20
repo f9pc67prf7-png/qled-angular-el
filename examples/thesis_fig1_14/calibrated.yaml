@@ -1,0 +1,27 @@
+# Thesis Fig. 1.14 structure, CALIBRATED: the unknowns were chosen among literature
+# ("normative") values to reproduce the digitized Fig. 1.14 b and d (calibrate.py).
+# Fixed by the thesis : indices of Fig. 1.14a, 630 nm, k-space classification.
+# Chosen by the fit   : Al data set (Rakic 1995), QD 15 nm, PEDOT:PSS 35 nm,
+#                       ITO index 1.785 (Koenig 2014) at the thesis's 100 nm.
+# Equally good within the digitizing accuracy: QD 12.5-17.5, PEDOT:PSS 35-45,
+# ITO 90-110 nm, Al Rakic 1998 LD. Ag, QD >= 25 nm and ITO >= 150 nm fit clearly worse.
+# Run with --convention kspace to compare with the thesis.
+
+wavelength_nm: 630
+outer_top: {name: Al, n: 1.4303, k: 7.5081}         # Rakic 1995, 630 nm
+layers:
+  - {name: ZnMgO,       d_nm: 84,  n: 1.6,   k: 0}        # swept
+  - {name: QD,          d_nm: 15,  n: 1.8,   k: 0, emitter: true}
+  - {name: TFB,         d_nm: 36,  n: 1.7,   k: 0}        # swept
+  - {name: "PEDOT:PSS", d_nm: 35,  n: 1.5,   k: 0}
+  - {name: ITO,         d_nm: 100, n: 1.785, k: 0.0032}   # Koenig 2014, 630 nm
+substrate:    {name: glass, n: 1.5, k: 0}
+outer_bottom: {name: air,   n: 1.0, k: 0}
+emitter_position: 0.5
+f_h: 0.6667
+sweep:
+  x: {layer: ZnMgO, min: 10, max: 150, step: 5}
+  y: {layer: TFB,   min: 10, max: 150, step: 5}
+reference:
+  - {f_h: 0.6667, eta_out: 0.348, label: "thesis Fig. 1.14d (digitized)"}
+  - {f_h: 1.0,    eta_out: 0.458, label: "thesis Fig. 1.14d (digitized)"}

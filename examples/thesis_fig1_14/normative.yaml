@@ -1,0 +1,27 @@
+# Thesis Fig. 1.14 structure with NORMATIVE values only (nothing fitted):
+#   indices      : thesis Fig. 1.14a (glass 1.5, ITO 1.9, PEDOT:PSS 1.5, TFB 1.7, QDs 1.8, ZnO 1.6)
+#   wavelength   : 630 nm (thesis: red QD-LEDs at 630 nm; "all optical constants were fixed at 630 nm")
+#   thicknesses  : thesis's own red QD-LED (ITO 100, PEDOT:PSS 30, QDs 30 nm; Al 100 nm = opaque)
+#   Al           : Rakic 1995 at 630 nm (refractiveindex.info database)
+#   ITO k        : Koenig et al. 2014 at 630 nm (0.0032)
+#   PEDOT:PSS k  : 0 (not given in the thesis; varied in calibrate.py)
+# ZnMgO and TFB thicknesses are swept by compare.py.
+
+wavelength_nm: 630
+outer_top: {name: Al, n: 1.4303, k: 7.5081}
+layers:
+  - {name: ZnMgO,       d_nm: 90,  n: 1.6, k: 0}
+  - {name: QD,          d_nm: 30,  n: 1.8, k: 0, emitter: true}
+  - {name: TFB,         d_nm: 32,  n: 1.7, k: 0}
+  - {name: "PEDOT:PSS", d_nm: 30,  n: 1.5, k: 0}
+  - {name: ITO,         d_nm: 100, n: 1.9, k: 0.0032}
+substrate:    {name: glass, n: 1.5, k: 0}
+outer_bottom: {name: air,   n: 1.0, k: 0}
+emitter_position: 0.5
+f_h: 0.6667
+sweep:
+  x: {layer: ZnMgO, min: 10, max: 150, step: 5}
+  y: {layer: TFB,   min: 10, max: 150, step: 5}
+reference:
+  - {f_h: 0.6667, eta_out: 0.348, label: "thesis Fig. 1.14d (digitized)"}
+  - {f_h: 1.0,    eta_out: 0.458, label: "thesis Fig. 1.14d (digitized)"}

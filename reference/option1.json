@@ -1,0 +1,34 @@
+{
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.1",
+    "matplotlib": "3.11.1",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "cli": {
+    "cli_default": {
+      "stdout": "  thickness 20/199\n  thickness 40/199\n  thickness 60/199\n  thickness 80/199\n  thickness 100/199\n  thickness 120/199\n  thickness 140/199\n  thickness 160/199\n  thickness 180/199\nsaved <outdir>/fig7.png\nsaved <outdir>/fig8.png\nsaved <outdir>/fig9.png\nsaved <outdir>/fig10.png\nsaved <outdir>/fig11.png\n",
+      "png": {
+        "fig10.png": "0ede77aa5897fa31c87ede807ad869b8082e69383ea29d9d2927144f0185a832",
+        "fig11.png": "dd2bf5641d9bc02a7b7d276c15c2b3bc82fb5292382de1ee4b83af92cb63c3e0",
+        "fig7.png": "26e319151eaa517b39a90f5c49a89d510daa7596a9401ac54bbd8d9c359d4329",
+        "fig8.png": "53eea3e51e21897b53781db4a1e8065063ba226a5a1319f03134a07f9d4a3d1a",
+        "fig9.png": "bcac9a0b84b2a25a9aa8fcc9b3041c214e7a84ec65496a38a3ec0d9857a6d0f4"
+      }
+    },
+    "cli_overrides": {
+      "stdout": "  thickness 20/24\nsaved <outdir>/fig9.png\nsaved <outdir>/fig11.png\n",
+      "png": {
+        "fig11.png": "88ae78aec3d22c095abc18b00b3b7028178e31ca3a5a9284ec29af6f4ab0e4c7",
+        "fig9.png": "ace0cc3d447e0ec0a9fae896342e43cc1a2ecbe0eb45fda5fe04a02f3aa9ce25"
+      }
+    },
+    "cli_lossless": {
+      "stdout": "saved <outdir>/fig11.png\n",
+      "png": {
+        "fig11.png": "2cbec888bc6c69a81ac38c9df6cb201748824633789724f868f17a32f21f9dfa"
+      }
+    }
+  }
+}
