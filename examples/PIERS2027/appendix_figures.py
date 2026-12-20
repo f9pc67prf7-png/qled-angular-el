@@ -139,7 +139,7 @@ def angle():
     a.set(xlim=(0, 90), ylim=(0, 1.03), xlabel=r"angle in air $\theta$ (degrees)", ylabel=r"$\rho(\theta)=I(\theta)/I(0)$",
           xticks=range(0, 91, 15))
     layer_lines(b, th, 100 * D["slope"])
-    for role, at, up in (("ETL", 50, 3), ("HTL", 53, 3), ("EML", 51, 3), ("HIL", 66, 3), ("ITO", 67, -10)):
+    for role, at, up in (("ETL", 50, 3), ("HTL", 53, 3), ("EML", 51, 3), ("HIL", 22, -10), ("ITO", 67, -10)):
         b.annotate(role, (at, 100 * D["slope"][ROLES.index(role)][2 * at]), xytext=(0, up), textcoords="offset points",
                    ha="center", fontsize=8)
     b.axhline(0, color=MUTED, lw=0.6)
