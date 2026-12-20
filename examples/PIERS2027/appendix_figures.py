@@ -96,7 +96,7 @@ def layers():
     order = ["ETL", "EML", "HTL", "HIL", "ITO"]
     info = {"ETL": "84 nm, n = 1.60", "EML": "15 nm, n = 1.80", "HTL": "36 nm, n = 1.70",
             "HIL": "35 nm, n = 1.50", "ITO": "100 nm, n = 1.785"}
-    fig, (stack, a, b) = plt.subplots(1, 3, figsize=(16 * CM, 6.6 * CM), width_ratios=[1.0, 1.25, 1.1], sharey=True)
+    fig, (stack, a, b) = plt.subplots(1, 3, figsize=(16 * CM, 5.9 * CM), width_ratios=[1.0, 1.25, 1.1], sharey=True)
     y = np.arange(len(order))[::-1]
     stack.axis("off")
     for yi, role in zip(y, order):
@@ -127,7 +127,7 @@ def layers():
 
 def angle():
     """Baseline pattern, and the change of the pattern at every angle."""
-    fig, (a, b) = plt.subplots(1, 2, figsize=(16 * CM, 6.6 * CM), width_ratios=[1, 1.35])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(16 * CM, 5.8 * CM), width_ratios=[1, 1.35])
     th, half = D["theta"], N["baseline"]["half_intensity_angle_deg"]
     a.plot(th, np.cos(np.radians(th)), color="#9c9c9c", lw=1.2)
     a.plot(th, D["base"], color=INK)
@@ -144,8 +144,8 @@ def angle():
                    ha="center", fontsize=8)
     b.axhline(0, color=MUTED, lw=0.6)
     precision_line(b)
-    b.set(xlim=(0, 90), ylim=(-0.23, 0.6), xlabel=r"angle in air $\theta$ (degrees)", xticks=range(0, 91, 15),
-          ylabel=r"change of $\rho$ for $\Delta n=+0.01$ (% of $I(0)$)")
+    b.set(xlim=(0, 90), ylim=(-0.3, 0.66), xlabel=r"angle in air $\theta$ (degrees)", xticks=range(0, 91, 15),
+          ylabel="change of $\\rho$ (% of $I(0)$)\nfor $\\Delta n=+0.01$")
     panel(a, "a")
     panel(b, "b")
     top_legend(fig, b)
@@ -165,7 +165,7 @@ def degeneracy():
     note = dict(textcoords="offset points", fontsize=8, va="center", bbox=dict(fc="white", ec="none", pad=1.2, alpha=0.9),
                 arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkA=0, shrinkB=3))
     a.annotate("baseline", (0, 0), xytext=(-62, -14), **note)
-    a.annotate("0.15% contour", (-0.0155, 0.0245), xytext=(-46, -22), ha="center", **note)
+    a.annotate("0.15% contour", (-0.0172, 0.0238), xytext=(-29, -25), ha="center", **note)
     a.annotate("ETL +0.02,\nHTL \u22120.03", (0.02, -0.03), xytext=(-66, -8), **note)
     ticks = [-0.04, -0.02, 0, 0.02, 0.04]
     a.set(xlabel=r"$\Delta n$ of the ETL", ylabel=r"$\Delta n$ of the HTL", xticks=ticks, yticks=ticks, aspect="equal")
@@ -173,17 +173,15 @@ def degeneracy():
     bar = fig.colorbar(im, ax=a, shrink=0.9, pad=0.02, ticks=range(5), extend="max")
     bar.set_label(r"largest change of $\rho$ (% of $I(0)$)")
     bar.outline.set_visible(False)
-    th, dn = D["theta"], list(D["dn"])
-    etl = 100 * 2 * D["slope"][ROLES.index("ETL")]
-    htl = -100 * 3 * D["slope"][ROLES.index("HTL")]
+    th, change = D["pair_theta"], dict(zip(map(str, D["pair_names"]), 100 * D["pair_change"]))
     b.axhspan(-0.5, 0.5, color="#f0f0f0", lw=0)
     b.axhline(0, color=MUTED, lw=0.6)
-    b.plot(th, etl, color=COLOUR["ETL"])
-    b.plot(th, htl, color=COLOUR["HTL"])
-    b.plot(th, etl + htl, color=INK, lw=2)
+    b.plot(th, change["+0.02/+0.00"], color=COLOUR["ETL"])
+    b.plot(th, change["+0.00/-0.03"], color=COLOUR["HTL"])
+    b.plot(th, change["+0.02/-0.03"], color=INK, lw=2)
     b.text(47, 1.13, "ETL +0.02", fontsize=8.5, ha="center")
     b.text(50, -1.24, "HTL \u22120.03", fontsize=8.5, ha="center")
-    b.text(61, 0.07, "both together", fontsize=8.5, ha="center")
+    b.text(52, -0.27, "both together", fontsize=8.5, ha="center")
     b.text(1.5, -0.46, "\u00b10.5%", fontsize=8, color=MUTED)
     b.set(xlim=(0, 90), ylim=(-1.4, 1.4), xticks=range(0, 91, 15), xlabel=r"angle in air $\theta$ (degrees)",
           ylabel=r"change of $\rho$ (% of $I(0)$)")
@@ -195,7 +193,7 @@ def degeneracy():
 def trajectories():
     """Synthetic records: independent fits against the path selected by dynamic programming."""
     scenarios = [("ETL_only", "only the ETL index rises"), ("compensating", "ETL rises, HTL falls")]
-    fig, axes = plt.subplots(2, 2, figsize=(16 * CM, 10 * CM), sharex=True, sharey="col")
+    fig, axes = plt.subplots(2, 2, figsize=(16 * CM, 8.4 * CM), sharex=True, sharey="col")
     for i, (row, (key, title)) in enumerate(zip(axes, scenarios)):
         get = lambda what: D[f"example_{key}_{what}"]
         for j, (ax, role) in enumerate(zip(row, ("ETL", "HTL"))):
@@ -218,11 +216,11 @@ def trajectories():
 
 
 def finite():
-    """Half-intensity angle and out-coupling efficiency over a wide range of index changes."""
+    """Half-intensity angle and outcoupling efficiency over a wide range of index changes."""
     fig, axes = plt.subplots(1, 2, figsize=(16 * CM, 6.6 * CM))
     x = np.insert(D["dn"], 6, 0.0)
     for ax, j, factor, letter, label in ((axes[0], 0, 1, "a", r"half-intensity angle $\theta_{1/2}$ (degrees)"),
-                                         (axes[1], 1, 100, "b", r"out-coupling efficiency $\eta_\mathrm{out}$ (%)")):
+                                         (axes[1], 1, 100, "b", r"outcoupling efficiency $\eta_\mathrm{out}$ (%)")):
         start = list(N["baseline"].values())[j]
         y = factor * np.insert(D["oat_metrics"][:, :, j], 6, start, axis=1)
         layer_lines(ax, x, y, marker="o", ms=3.5, mec="white", mew=0.5)
@@ -236,7 +234,7 @@ def finite():
 def absorption():
     """Effect of the imaginary part k."""
     fig, axes = plt.subplots(1, 2, figsize=(16 * CM, 6.4 * CM))
-    for ax, j, factor, letter, label in ((axes[0], 1, 100, "a", r"out-coupling efficiency $\eta_\mathrm{out}$ (%)"),
+    for ax, j, factor, letter, label in ((axes[0], 1, 100, "a", r"outcoupling efficiency $\eta_\mathrm{out}$ (%)"),
                                          (axes[1], 0, 1, "b", r"half-intensity angle $\theta_{1/2}$ (degrees)")):
         start = factor * list(N["baseline"].values())[j]
         for i, role in enumerate(("ETL", "HTL", "HIL")):
@@ -252,7 +250,8 @@ def absorption():
 
 def polar():
     """Polar patterns for a strong change of the ETL index (left) and of the HTL index (right)."""
-    fig, axes = plt.subplots(1, 2, figsize=(16 * CM, 6.0 * CM), subplot_kw=dict(projection="polar"))
+    fig, axes = plt.subplots(1, 2, figsize=(16 * CM, 5.4 * CM), subplot_kw=dict(projection="polar"))
+    fig.set_layout_engine("none")
     th = np.radians(np.r_[-D["theta"][:0:-1], D["theta"]])
     for ax, role, letter in zip(axes, ("ETL", "HTL"), "ab"):
         ax.plot(th, np.cos(th), color="#c8c8c8", lw=1.2, ls=(0, (5, 3)), label="Lambertian")
@@ -263,9 +262,11 @@ def polar():
         ax.set(theta_zero_location="N", theta_direction=-1, thetamin=-90, thetamax=90, rmax=1.05, rticks=[0.5, 1.0])
         ax.set_thetagrids(range(-90, 91, 30))
         ax.tick_params(pad=1)
-        ax.set_title(f"({letter}) {NAME[role]}", loc="left", fontsize=9, pad=4)
+    for ax, left, role, letter in zip(axes, (0.7, 8.7), ("ETL", "HTL"), "ab"):
+        ax.set_position([left / 16, -0.9 / 5.4, 6.6 / 16, 6.6 / 5.4])    # the half circle fills half of this square
+        fig.text((left - 0.5) / 16, 4.2 / 5.4, f"({letter}) {NAME[role]}", fontsize=9)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside upper center", ncols=6, columnspacing=1.4, handletextpad=0.5)
+    fig.legend(handles, labels, loc="upper center", ncols=6, columnspacing=1.4, handletextpad=0.5)
     return fig
 
 

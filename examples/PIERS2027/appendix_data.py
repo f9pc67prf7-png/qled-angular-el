@@ -1,4 +1,4 @@
-"""All numbers behind the figures and tables of the PIERS 2027 appendix (about 3 minutes).
+"""All numbers behind the figures and tables of the PIERS 2027 appendix (about 2 minutes).
 
     python examples/PIERS2027/appendix_data.py [--workers 4]     # from the repository root
 
@@ -130,11 +130,12 @@ def main():
     within70 = table.theta <= 70
     p, _ = table(grid)
     worst = np.abs(p - reference)[:, within70].max(axis=1).reshape(401, 401).astype(np.float32)
-    pairs = {}
+    pairs, pair_change = {}, []
     for a, b in ((0.02, 0.0), (0.0, 0.03), (0.0, -0.03), (0.02, -0.03), (0.02, 0.03)):
         q, eta = table(PRISTINE + [a, b])
         pairs[f"{a:+.2f}/{b:+.2f}"] = dict(largest_change=float(np.abs(q - reference).max()),
                                            half_angle=half_angle(table.theta, q[0]), eta_out=float(eta[0]))
+        pair_change.append((q - reference)[0])
     # 5. synthetic records
     rms = lambda x: np.sqrt(np.mean(np.square(x), axis=0))
     summary = []
@@ -182,6 +183,7 @@ def main():
         OUT / "appendix_data.npz", roles=roles, theta=THETA, base=base, dn=DN, oat=oat, oat_metrics=oat_m,
         slope=slope, k=K, k_metrics=k_m, etl_index=ETL_INDEX, etl_thickness=ETL_THICKNESS, robust_angle=robust_angle,
         map_etl=d_etl, map_htl=d_htl, map_worst=worst, times=TIMES,
+        pair_names=list(pairs), pair_theta=table.theta, pair_change=np.array(pair_change),
         **{f"example_{s.replace(' ', '_')}_{k}": v for s, e in example.items() for k, v in e.items()})
     with open(OUT / "local_sensitivity.csv", "w", newline="") as f:
         w = csv.writer(f)
